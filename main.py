@@ -79,7 +79,11 @@ def parse_vcf_file(vcf_file: str) -> List[EmailRecord]:
                         unfolded_lines[-1] += line[1:]  # Remove leading space/tab
                 else:
                     unfolded_lines.append(line)
-            vcard_unfolded = '\n'.join(unfolded_lines)
+            # A grouped property such as item1.EMAIL has the same value syntax.
+            vcard_unfolded = re.sub(
+                r'^[a-z0-9-]+\.(?=(?:FN|N|EMAIL)[;:])', '',
+                '\n'.join(unfolded_lines), flags=re.IGNORECASE | re.MULTILINE
+            )
             
             # Extract FN (Full Name) or N (Name) field
             full_name = ""
