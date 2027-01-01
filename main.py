@@ -293,7 +293,7 @@ def find_emails_in_csv(input_file: str) -> List[EmailRecord]:
                 sample = content[:1024] if len(content) > 1024 else content
                 if sample.strip():  # Only try if there's actual content
                     sniffer = csv.Sniffer()
-                    delimiter = sniffer.sniff(sample).delimiter
+                    delimiter = sniffer.sniff(sample, delimiters=',;\t|').delimiter
             except (csv.Error, AttributeError):
                 # If delimiter detection fails, try common delimiters
                 # Check which delimiter appears most frequently
