@@ -328,6 +328,9 @@ def find_emails_in_csv(input_file: str) -> List[EmailRecord]:
                 
                 # Check first few rows for headers
                 for i, row in enumerate(rows[:5]):
+                    # Data values such as mailbox@example.org contain "mail" too.
+                    if any(extract_emails_from_text(cell) for cell in row):
+                        break
                     row_lower = [cell.lower().strip() for cell in row]
                     # Look for first name column
                     if first_name_col is None:
